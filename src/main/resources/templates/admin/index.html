@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head th:insert="fragment/head ::head"></head>
+<body class="bg-light">
+<header th:insert="fragment/header ::header"></header>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Chiffre d'Affaires</h2>
+
+    <!-- Chiffre d'Affaires -->
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Total</h5>
+                    <p th:if="${chiffreAffaire}" class="fs-4 fw-bold text-success">
+                        <span th:text="${chiffreAffaire.paye}"></span> €
+                    </p>
+                    <p th:if="${chiffreAffaire}" class="fs-5 fw-bold text-danger">
+                        <span th:text="${chiffreAffaire.impaye}"></span> € (Non payé)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Histogramme -->
+    <div class="row mt-4" th:if="${chiffreAffaires}">
+        <div class="col-md-10 mx-auto">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-center">Évolution du Chiffre d'Affaires</h5>
+                    <canvas id="chiffreAffaireChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tableau des chiffres d'affaires -->
+    <div class="row mt-4" th:if="${chiffreAffaires}">
+        <div class="col-md-10 mx-auto">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-center">Détails par Date</h5>
+                    <table class="table table-bordered text-center">
+                        <thead class="table-dark">
+                        <tr>
+                            <th>Date</th>
+                            <th>Payée</th>
+                            <th>Non payée</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="chiffreAffaire : ${chiffreAffaires}">
+                            <td th:text="${chiffreAffaire.localDate}"></td>
+                            <td class="text-success fw-bold" th:text="${chiffreAffaire.paye}"></td>
+                            <td class="text-danger fw-bold" th:text="${chiffreAffaire.impaye}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Bootstrap & Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script th:inline="javascript">
+    document.addEventListener("DOMContentLoaded", function () {
+        const labels = /*[[${chiffreAffaires.![localDate]}]]*/ [];
+        const payeData = /*[[${chiffreAffaires.![paye]}]]*/ [];
+        const impayeData = /*[[${chiffreAffaires.![impaye]}]]*/ [];
+
+        const ctx = document.getElementById("chiffreAffaireChart").getContext("2d");
+        new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: "Payé (€)",
+                        data: payeData,
+                        backgroundColor: "rgba(75, 192, 192, 0.6)"
+                    },
+                    {
+                        label: "Non Payé (€)",
+                        data: impayeData,
+                        backgroundColor: "rgba(255, 99, 132, 0.6)"
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    });
+</script>
+
+<footer th:insert="fragment/footer ::footer"></footer>
+</body>
+</html>
