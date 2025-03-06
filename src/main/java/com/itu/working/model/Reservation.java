@@ -9,6 +9,7 @@ import lombok.Setter;
 import java.sql.Date;
 import java.sql.Time;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.Set;
 
@@ -32,7 +33,7 @@ public class Reservation {
     private LocalDate dateDebut;
 
     @Column(name = "heure_debut")
-    private Time heureDebut;
+    private LocalTime heureDebut;
 
     @Column(name = "duree", nullable = false)
     private int duree;
