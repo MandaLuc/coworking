@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
@@ -25,5 +27,7 @@ public class Espace {
     @Column(name = "prix", nullable = false)
     private double prixHeure;
 
+    @OneToMany(mappedBy = "espace",cascade = CascadeType.ALL)
+    List<Reservation> reservations;
     // Getters and Setters
 }

@@ -34,7 +34,7 @@ public class StatusReservationService {
                 System.out.println("date status reservation"+statusReservation.getDateHeureReservation().toLocalDate());
                 System.out.println("localdate "+localDate);
                 if(!statusReservation.getDateHeureReservation().toLocalDate().isAfter(localDate)){
-//                    System.out.println("is before");
+
                     statusReservations1.add(statusReservation);
                 }
         }
