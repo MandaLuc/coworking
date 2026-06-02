@@ -29,15 +29,15 @@ Application web de gestion de réservations d'espaces de coworking, développée
 
 La configuration actuelle est dans :
 
-`/tmp/workspace/MandaLuc/coworking/src/main/resources/application.properties`
+`src/main/resources/application.properties`
 
 Valeurs par défaut :
 
 - Base : `coworking`
 - Utilisateur : `postgres`
-- Mot de passe : `Manda`
+- Mot de passe : définissez votre mot de passe local PostgreSQL (ex: `your_postgres_password`)
 
-> Pensez à adapter ces valeurs à votre environnement local avant exécution.
+> Pensez à adapter ces valeurs à votre environnement local avant exécution et à ne jamais versionner de mot de passe réel.
 
 ## Démarrage du projet
 
